@@ -2,12 +2,13 @@
     <app-navbar *ngIf="!hideLayout()" class="navbar"></app-navbar>
 
     <div class="main-content">
-        <app-sidebar class="sidebar" [ngStyle]="{'width': sidebarClosed ? '50px' : '220px'}"
+        <app-sidebar *ngIf="!hideLayout()" class="sidebar" [class.closed]="sidebarClosed"
             (toggleSideBar)="toggleSideBar($event)">
         </app-sidebar>
 
-        <div class="content" [ngStyle]="{'margin-right': sidebarClosed ? '50px' : '220px'}"
-            [class.full-width]="hideLayout()">
+        <div class="content" 
+        [class.content--wide]="!hideLayout() && !sidebarClosed"
+        [class.content--compact]="!hideLayout() && sidebarClosed">
             <router-outlet></router-outlet>
         </div>
     </div>

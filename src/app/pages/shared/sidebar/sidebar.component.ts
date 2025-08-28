@@ -1,5 +1,5 @@
 import { CommonModule } from '@angular/common';
-import { Component, EventEmitter, Output } from '@angular/core';
+import { Component, EventEmitter, Input, OnInit, Output } from '@angular/core';
 import { RouterModule } from '@angular/router';
 
 @Component({
@@ -13,9 +13,14 @@ import { RouterModule } from '@angular/router';
   templateUrl: './sidebar.component.html',
   styleUrl: './sidebar.component.scss'
 })
-export class SidebarComponent {
+export class SidebarComponent implements OnInit {
+  ngOnInit(): void {
+    console.log('Cloesd?', this.sidebarClosed)
+  }
 
-  @Output() toggleSideBar = new EventEmitter<boolean>()
+  @Output() toggleSideBar = new EventEmitter<boolean>();
+  @Input() closed: boolean = false;
+  
   sidebarClosed: boolean = true;
   menuItems = [
     { icon: 'account_circle', label: 'الملف الشخصي', route: '/user-profile' },

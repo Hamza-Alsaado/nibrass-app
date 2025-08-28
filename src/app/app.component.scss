@@ -48,17 +48,29 @@ body {
   z-index: 1000;
 }
 
+.sidebar.closed {
+  width: 50px;
+}
+
 .sidebar.hidden {
   transform: translateX(100%);
 }
 
 .content {
   flex-grow: 1;
-  margin-right: 240px;
+  margin-right: 0;
   margin-top: var(--navbar-height);
   transition: margin-right 0.3s ease;
   overflow-y: auto;
   height: calc(100vh - var(--navbar-height));
+}
+
+.content.content--wide {
+  margin-right: 220px;
+}
+
+.content.content--compact {
+  margin-right: 50px;
 }
 
 .content.full-width {
